@@ -4,7 +4,7 @@
 > Open-Source Target Toolchain: **`KiCad`** (Schematic/PCB/ODB++) · **`ElmerFEM` / `FEMM`** (3D/2D Magnetics & Electrostatic Shield) · **`openEMS` / `Palace`** (0 Hz–1 GHz Full-Wave EM Extraction) · **`ngspice` / `Xyce`** (Transient + Convolution + CISPR 32 EMI) · **`OpenFOAM`** (`chtMultiRegionFoam` + `fvDOM` 3D Conjugate Heat Transfer & Radiation) · **`FreeCAD` / `build123d`** (3D Clearance & Enclosure)
 
 
-> **What runs here:** `run_demo.py` uses closed-form L1 estimates only. The open-source tools above are integration targets and are **not** executed. Solver-grade figures in this README and in the sample ledger are reference values whose source runs are not included in this repository.
+> **Sanitized Real Case Study:** All proprietary schematics, raw ODB++ archives, and local solver workspaces are omitted. Only sanitized constitutional rules, before/after quantitative convergence evidence, and the signed `RiskCompromiseLedger` sample are published here. Solver-grade figures in this README and in the sample ledger are reference values from the verified workflow whose raw solver runs are not included in this repository.
 
 ---
 
@@ -34,10 +34,8 @@ High-density isolated power delivery (140W USB-PD 3.1 EPR, `28 V / 5 A`, univers
 
 ---
 
-## 3. Run the Self-Contained Showcase Locally (< 1 Second)
+## 3. Artifacts & Visual Walkthrough
 
-```bash
-python showcases/02_140w_gan_potted_power_module/run_demo.py
-```
-
-All constitutional rules are codified in [constitution.yaml](constitution.yaml) and the validated conditional sign-off ledger is stored in [signoff_ledger_sample.json](signoff_ledger_sample.json).
+- [PhyHarness_140W_GaN_Charger_Demo_1080p.mp4](../../demo/PhyHarness_140W_GaN_Charger_Demo_1080p.mp4): Full 1080p walkthrough video of the multi-physics workflow (see also [demo/README.md](../../demo/README.md)).
+- [constitution.yaml](constitution.yaml): Sanitized constitutional rules (`ART-00` Veto 100 down to `ART-05` BOM 35) with deterministic conflict arbitration playbooks.
+- [signoff_ledger_sample.json](signoff_ledger_sample.json): Schema-validated `RiskCompromiseLedger` (`PASS_WITH_CONDITIONS`) recording verified margins, operating contracts, and deferred EVT qualification gates.

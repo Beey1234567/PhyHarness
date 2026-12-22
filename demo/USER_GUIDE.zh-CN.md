@@ -42,8 +42,8 @@ python -m unittest discover -s tests -v
 # 2. 运行 LCG 六合一核心自检（< 1 秒）
 python examples/run_lcg_demo.py
 
-# 3. 运行实战案例 02：140W GaN 全腔体灌封电源模块全链路多物理场闭环
-python showcases/02_140w_gan_potted_power_module/run_demo.py
+# 3. 生成高频回流路径电磁仿真对比报告
+python examples/return_path/analyze.py
 ```
 
 三条命令均正常退出（退出码 `0`）即代表本地 PhyHarness 环境就绪。

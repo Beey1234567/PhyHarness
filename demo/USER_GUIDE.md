@@ -42,8 +42,8 @@ python -m unittest discover -s tests -v
 # 2. Run the 6-pillar LCG core self-test (< 1 second)
 python examples/run_lcg_demo.py
 
-# 3. Run Showcase 02: 140W GaN potted power module full multi-physics benchmark
-python showcases/02_140w_gan_potted_power_module/run_demo.py
+# 3. Generate the interactive return-path EM comparison report
+python examples/return_path/analyze.py
 ```
 
 If all three commands exit with code `0`, your local PhyHarness environment is ready.

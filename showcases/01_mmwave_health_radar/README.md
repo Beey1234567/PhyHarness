@@ -27,4 +27,4 @@ This showcase summarizes a real dual-board millimeter-wave consumer hardware des
 
 - [constitution.yaml](constitution.yaml): Sanitized 6-article priority constitution (`ART-00` Veto 100 down to `ART-05` BOM 35) with deterministic conflict playbooks.
 - [signoff_ledger_sample.json](signoff_ledger_sample.json): Schema-validated `RiskCompromiseLedger` (`PASS_WITH_CONDITIONS`) demonstrating mandatory risk disclosure, 4 independent critics, and HW-FW-Assembly-Calibration operating contracts.
-- [generate_summary_chart.py](generate_summary_chart.py): Reproducible script that generates `fig_mmwave_convergence_summary.png` directly from the verified quantitative metrics above.
+- [Demo Videos (EN & ZH, 1080p)](../../demo/README.md): Full visual walkthrough of the 60 GHz desktop mmWave radar harness workflow.

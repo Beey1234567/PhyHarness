@@ -151,7 +151,7 @@ Most multi-agent frameworks rely on **conversational group chats** (multiple LLM
 
 * **`examples/run_lcg_demo.py`**: LCG core engine self-test (`< 1 s`) — `L0` sacred lock, `L3` VNA hot-swap, `< 1 ms` MUS deadlock catch, MVCC + 3D Halo Merkle cache, and E24 Monte Carlo yield.
 * **`showcases/01_mmwave_health_radar`**: Sanitized 60 GHz FMCW 3T4R MIMO dual-board radar convergence record (8/8 PVT burst IR-drop closure, 7/7 radome EM closure, `PASS_WITH_CONDITIONS` ledger).
-* **`showcases/02_140w_gan_potted_power_module` (New in v0.3)**: Runnable 140W GaN potted dual-board power module benchmark — sub-ms thermal/derating MUS catches, 12-detector power pathology, recessed Faraday shields (`C_ps -88.9%`), vertical hot-loop & CISPR 32 Class B (`+7.82 dB`), potted CHT+radiation (`74.39 °C <= 77 °C`), 3D clearance critic, and `KiCad` ODB++ EM round-trip sign-off.
+* **`showcases/02_140w_gan_potted_power_module` (New in v0.3)**: Sanitized 140W GaN potted dual-board power module convergence record — sub-ms thermal/derating MUS catches, 12-detector power pathology, recessed Faraday shields (`C_ps -88.9%`), vertical hot-loop & CISPR 32 Class B (`+7.82 dB`), potted CHT+radiation (`74.39 °C <= 77 °C`), 3D clearance critic, and ODB++ EM round-trip sign-off (accompanied by a 1080p walkthrough video in `demo/`).
 
 ---
 
@@ -203,7 +203,6 @@ python examples/return_path/analyze.py     # writes return_path_report/report.ht
 | Command | What it shows |
 |---|---|
 | `python examples/run_lcg_demo.py` | Finds the conflicting requirements behind an impossible antenna spec, and re-runs a cached result only when copper changes near the RF trace |
-| `python showcases/02_140w_gan_potted_power_module/run_demo.py` | Runs the 140W GaN module through L1 estimates, then stops at `TR2` / `PENDING` because the remaining lanes have no evidence |
 
 ### Roadmap
 

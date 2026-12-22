@@ -48,13 +48,13 @@ Visual companion to [`showcases/01_mmwave_health_radar`](../showcases/01_mmwave_
 
 ## 3. Run Local Interactive Demos in 10 Seconds
 
-You do not need any commercial EDA licenses to run the core PhyHarness engine and runnable showcases locally:
+You do not need any commercial EDA licenses to run the core PhyHarness engine and return-path report example locally:
 
 ```bash
-pip install -e ".[viz]"
+pip install -e ".[viz,skrf]"
 python -m unittest discover -s tests -v
 python examples/run_lcg_demo.py
-python showcases/02_140w_gan_potted_power_module/run_demo.py
+python examples/return_path/analyze.py
 ```
 
 For full step-by-step instructions, see the **[User Guide (English)](USER_GUIDE.md)** or **[用户使用文档（简体中文）](USER_GUIDE.zh-CN.md)**.

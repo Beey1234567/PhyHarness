@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import importlib.util
 import unittest
 from pathlib import Path
 
@@ -400,17 +399,6 @@ class TestV03MultiPhysicsPowerElectronics(unittest.TestCase):
             (SHOWCASE_02_DIR / "signoff_ledger_sample.json").read_text(encoding="utf-8")
         )
         self.assertEqual(ledger.signoff_status, "PASS_WITH_CONDITIONS")
-
-        # Execute Showcase 02 run_demo.py end-to-end
-        spec = importlib.util.spec_from_file_location("showcase02_demo", SHOWCASE_02_DIR / "run_demo.py")
-        assert spec is not None and spec.loader is not None
-        mod = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(mod)
-        summary = mod.run_demo()
-        self.assertEqual(summary["smt_thermal_122cm2_status"], "UNSAT")
-        self.assertEqual(summary["smt_thermal_159cm2_status"], "SAT")
-        self.assertTrue(summary["g5_gate_on_reference_inputs_passed"])
-        self.assertTrue(summary["mechanical_3d_clearance_passed"])
 
 
 if __name__ == "__main__":

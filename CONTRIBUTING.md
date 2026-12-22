@@ -35,7 +35,6 @@ python -m pytest -q                    # all tests, about 1 s
 python -m pytest -q -k merge           # one topic
 python -m ruff check .                 # real defects only, no style rules
 python examples/run_lcg_demo.py        # core engine self-test
-python showcases/02_140w_gan_potted_power_module/run_demo.py
 python tools/check_public_release.py   # must print "clean" before any push
 ```
 

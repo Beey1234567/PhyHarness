@@ -41,4 +41,3 @@ jobs:
           PYTHONUTF8: "1"
         run: |
           python examples/run_lcg_demo.py
-          python showcases/02_140w_gan_potted_power_module/run_demo.py

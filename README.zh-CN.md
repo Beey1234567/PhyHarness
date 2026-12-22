@@ -151,7 +151,7 @@ PhyHarness 帮你搭建自己的多物理场仿真流程，哪怕你从没做过
 
 * **`examples/run_lcg_demo.py`**：LCG 核心六合一引擎自检脚本（`< 1 s`）。
 * **`showcases/01_mmwave_health_radar`**：60 GHz FMCW 3T4R MIMO 双板雷达脱敏收敛实录。
-* **`showcases/02_140w_gan_potted_power_module`（v0.3 新增）**：140W GaN 全腔体灌封双板隔离电源模块多物理场闭环演示——亚毫秒壳温/耐压 MUS 拦截、12 算子电力电子病理、内缩法拉第屏蔽（`C_ps -88.9%`）、垂直热回路与 CISPR 32 Class B（`+7.82 dB`）、灌封共轭电热辐射（`74.39 °C <= 77 °C`）、3D 机械壁厚红队与 `KiCad` ODB++ 电磁回灌签核。
+* **`showcases/02_140w_gan_potted_power_module`（v0.3 新增）**：140W GaN 全腔体灌封双板隔离电源模块脱敏收敛实录——亚毫秒壳温/耐压 MUS 拦截、12 算子电力电子病理、内缩法拉第屏蔽（`C_ps -88.9%`）、垂直热回路与 CISPR 32 Class B（`+7.82 dB`）、灌封共轭电热辐射（`74.39 °C <= 77 °C`）、3D 机械壁厚红队与 ODB++ 电磁回灌签核（配套 1080p 演示视频见 `demo/`）。
 
 ---
 
@@ -205,7 +205,6 @@ python examples/return_path/analyze.py     # 生成 return_path_report/report.ht
 | 命令 | 展示内容 |
 |---|---|
 | `python examples/run_lcg_demo.py` | 找出一份无法实现的天线规格中相互冲突的需求；并且只有射频走线附近的铜皮变化时，才重新计算已缓存的结果 |
-| `python showcases/02_140w_gan_potted_power_module/run_demo.py` | 用 L1 估算跑完 140W GaN 模块，然后停在 `TR2` / `PENDING`，因为其余泳道还没有证据 |
 
 ### 路线图（Roadmap）
 
