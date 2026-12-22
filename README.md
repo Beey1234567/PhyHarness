@@ -30,6 +30,7 @@ PhyHarness helps you build your own multiphysics simulation flow, even if you ha
 | do not know how to simulate | [Follow one board from zero to a finished report](examples/return_path/README.md) |
 | have no solver, environment or flow | [Run a simulation on GitHub's machines](examples/return_path/README.md#step-4-simulate-your-own-change) |
 | do not know how to read or write a report | [Generate one that explains itself](examples/return_path/README.md#step-1-get-the-report-2-minutes) |
+| have a real product that needs rigorous simulation | [Work with us](#working-on-a-real-product) |
 
 ---
 
@@ -149,6 +150,18 @@ Most multi-agent frameworks rely on **conversational group chats** (multiple LLM
 * **`examples/run_lcg_demo.py`**: LCG core engine self-test (`< 1 s`) — `L0` sacred lock, `L3` VNA hot-swap, `< 1 ms` MUS deadlock catch, MVCC + 3D Halo Merkle cache, and E24 Monte Carlo yield.
 * **`showcases/01_mmwave_health_radar`**: Sanitized 60 GHz FMCW 3T4R MIMO dual-board radar convergence record (8/8 PVT burst IR-drop closure, 7/7 radome EM closure, `PASS_WITH_CONDITIONS` ledger).
 * **`showcases/02_140w_gan_potted_power_module` (New in v0.3)**: Runnable 140W GaN potted dual-board power module benchmark — sub-ms thermal/derating MUS catches, 12-detector power pathology, recessed Faraday shields (`C_ps -88.9%`), vertical hot-loop & CISPR 32 Class B (`+7.82 dB`), potted CHT+radiation (`74.39 °C <= 77 °C`), 3D clearance critic, and `KiCad` ODB++ EM round-trip sign-off.
+
+---
+
+## Working on a Real Product?
+
+The return-path example is a drop in the bucket. A real consumer electronics product has many more details like it, and they affect each other: antennas, power, heat, interference, enclosure and manufacturing tolerances.
+
+**Build it yourself.** We encourage you to use this architecture and connect the open-source libraries you need. They are still maturing, so expect problems along the way, and [check your results](examples/return_path/README.md#when-your-simulation-looks-wrong) before you rely on them.
+
+**Or work with us.** If your project needs rigorous simulation, contact us. We can help with industrial-grade simulation, reports and diagnosis of problems.
+
+**Contact:** [foxmax025424@gmail.com](mailto:foxmax025424@gmail.com)
 
 ---
 
