@@ -20,6 +20,19 @@
 
 ---
 
+## Who It Is For
+
+PhyHarness helps you build your own multiphysics simulation flow, even if you have never run one.
+
+| If you... | Start here |
+|---|---|
+| do not see yet why simulation is worth it | [See the same copper at DC and at 5.5 GHz](examples/return_path/README.md#step-2-see-what-changes-at-high-frequency) |
+| do not know how to simulate | [Follow one board from zero to a finished report](examples/return_path/README.md) |
+| have no solver, environment or flow | [Run a simulation on GitHub's machines](examples/return_path/README.md#step-4-simulate-your-own-change) |
+| do not know how to read or write a report | [Generate one that explains itself](examples/return_path/README.md#step-1-get-the-report-2-minutes) |
+
+---
+
 ## Multi-Physics Simulation Coverage & Roadmap
 
 PhyHarness focuses on **multi-physics hardware simulation orchestration**. Below is the current status of supported and planned physics domains:
@@ -141,14 +154,39 @@ Most multi-agent frameworks rely on **conversational group chats** (multiple LLM
 
 ## 6. Quick Start & Roadmap
 
-### Run Locally in 10 Seconds (Zero Commercial Licenses Needed)
+### Your First High-Frequency Simulation
+
+A slot cuts the ground under a signal trace. You repair it with a small copper bridge, and an ohmmeter confirms the connection. Is the board fixed?
+
+![Ground current, S21 and bit stream for four boards](examples/return_path/boards.png)
+
+```text
+Board               Check  Ground at DC  Arrives at 1 GHz  2.45 GHz  5.5 GHz
+Solid ground        PASS   1.0 mohm                  99 %      99 %     98 %
+2 mm slot           FAIL   open circuit              14 %      77 %      9 %
+Bridge 10 mm away   FAIL   2.7 mohm                  78 %      22 %     23 %
+Bridge under trace  PASS   1.9 mohm                  99 %      99 %     98 %
+```
+
+**It depends on where the bridge is.** Under the trace, the signal fully recovers. 10 mm away, only 22% arrives at 2.45 GHz, less than with no repair at all. At DC the two repairs look almost the same; at high frequency the return current wants to flow directly under the trace. The high-frequency numbers come from 3D simulations of this board with the open-source solver [openEMS](https://www.openems.de/).
+
+See it for yourself; the results are stored, so you need no solver:
 
 ```bash
-pip install -e ".[viz]"        # Optional: pip install -e ".[viz,z3,skrf]"
-python -m unittest discover -s tests -v
-python examples/run_lcg_demo.py
-python showcases/02_140w_gan_potted_power_module/run_demo.py
+git clone https://github.com/Fierceman26/PhyHarness.git
+cd PhyHarness
+pip install -e ".[viz,skrf]"
+python examples/return_path/analyze.py     # writes return_path_report/report.html
 ```
+
+**[Continue with the step-by-step tutorial](examples/return_path/README.md)**: see what high frequency does, change the board, simulate your own version (also without installing a solver), and turn it into your own flow.
+
+**Go further:**
+
+| Command | What it shows |
+|---|---|
+| `python examples/run_lcg_demo.py` | Finds the conflicting requirements behind an impossible antenna spec, and re-runs a cached result only when copper changes near the RF trace |
+| `python showcases/02_140w_gan_potted_power_module/run_demo.py` | Runs the 140W GaN module through L1 estimates, then stops at `TR2` / `PENDING` because the remaining lanes have no evidence |
 
 ### Roadmap
 

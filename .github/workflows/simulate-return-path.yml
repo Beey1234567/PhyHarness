@@ -1,0 +1,66 @@
+name: Simulate my board
+
+# Runs the openEMS example on a GitHub machine, so you need no solver of your own.
+# Fork the repository, open the Actions tab, choose "Simulate my board", then "Run workflow".
+
+on:
+  workflow_dispatch:
+    inputs:
+      slot_mm:
+        description: "Ground slot width in mm (0 to 6)"
+        default: "2"
+        required: true
+      bridge_y:
+        description: "Height of a 2 mm ground bridge in mm (1 to 19, the trace is at 5; empty = no bridge)"
+        default: "10"
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  simulate:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    env:
+      PYTHONUTF8: "1"
+      OPENEMS_URL: https://github.com/thliebig/openEMS-Project/releases/download/v0.37.0/openEMS_x64_v0.37.0_msvc.zip
+      OPENEMS_SHA256: e4f14fd6e9be7d0c1fd9c244768c21c1c2b62b8aa81f08253ebf6e06040cda5a
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install openEMS
+        run: |
+          curl -sSfL -o openems.zip "$OPENEMS_URL"
+          echo "$OPENEMS_SHA256 *openems.zip" | sha256sum -c -
+          unzip -q openems.zip -d solver
+          python -m pip install -q solver/openEMS/python/*cp313*.whl h5py -e ".[viz,skrf]"
+          echo "OPENEMS_INSTALL_PATH=$(cygpath -w "$PWD/solver/openEMS")" >> "$GITHUB_ENV"
+
+      - name: Simulate
+        env:
+          SLOT_MM: ${{ inputs.slot_mm }}
+          BRIDGE_Y: ${{ inputs.bridge_y }}
+        run: |
+          args=(--quick --name my_board --out my_run --slot-mm "$SLOT_MM")
+          if [ -n "$BRIDGE_Y" ]; then args+=(--bridge-y "$BRIDGE_Y"); fi
+          python examples/return_path/simulate.py "${args[@]}"
+
+      - name: Write the report
+        run: |
+          python examples/return_path/analyze.py --data my_run | tee table.txt
+          { echo '```text'; cat table.txt; echo '```'; echo 'Download the full report under Artifacts below.'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: return-path-report
+          path: |
+            return_path_report/
+            my_run/

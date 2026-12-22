@@ -17,3 +17,5 @@ Thumbs.db
 *.raw
 state/*.local.json
 .coverage
+return_path_report/
+my_run/

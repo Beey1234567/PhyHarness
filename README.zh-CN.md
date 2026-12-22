@@ -20,6 +20,19 @@
 
 ---
 
+## 适合谁
+
+PhyHarness 帮你搭建自己的多物理场仿真流程，哪怕你从没做过仿真。
+
+| 如果你…… | 从这里开始 |
+|---|---|
+| 还没感受到仿真的必要 | [看同一块铜皮在直流和 5.5 GHz 下的差别](examples/return_path/README.zh-CN.md#第-2-步看看高频下什么变了) |
+| 不知道怎么做仿真 | [跟着一块板，从零走到完整报告](examples/return_path/README.zh-CN.md) |
+| 没有求解器、环境或流程 | [用 GitHub 的机器跑一次仿真](examples/return_path/README.zh-CN.md#第-4-步仿真你自己的改动) |
+| 不会读报告，也不会出报告 | [生成一份自带讲解的报告](examples/return_path/README.zh-CN.md#第-1-步拿到报告2-分钟) |
+
+---
+
 ## 多物理场仿真覆盖现状与路线图（Status & Roadmap）
 
 本项目当前核心聚焦**多物理场硬件仿真编排**，各物理域的已完成项与后续开发规划如下：
@@ -141,14 +154,41 @@
 
 ## 6. 快速体验与路线图（Roadmap）
 
-### 本地 10 秒零商业许可证体验
+### 你的第一次高频仿真
+
+信号走线下方的地平面被一条槽切断了。你搭了一座小铜桥，万用表也确认接通了。板子修好了吗？
+
+![四块板的地电流、S21 与码流](examples/return_path/boards.png)
+
+```text
+Board               Check  Ground at DC  Arrives at 1 GHz  2.45 GHz  5.5 GHz
+Solid ground        PASS   1.0 mohm                  99 %      99 %     98 %
+2 mm slot           FAIL   open circuit              14 %      77 %      9 %
+Bridge 10 mm away   FAIL   2.7 mohm                  78 %      22 %     23 %
+Bridge under trace  PASS   1.9 mohm                  99 %      99 %     98 %
+```
+
+（各列依次为：板子、布局检查、直流地电阻、在 1 / 2.45 / 5.5 GHz 到达的功率。四块板依次为：完整地平面、2 mm 开槽、铜桥离走线 10 mm、铜桥在走线正下方。）
+
+**要看铜桥搭在哪里。** 搭在走线正下方，信号完全恢复；搭在 10 mm 外，2.45 GHz 只有 22% 到达，比不修还差。直流下两种修法几乎一样，而高频回流电流要走走线正下方。高频数据来自开源求解器 [openEMS](https://www.openems.de/) 对这块板的三维仿真。
+
+亲自看一看，结果已保存在仓库里，无需求解器：
 
 ```bash
-pip install -e ".[viz]"        # 可选安装: pip install -e ".[viz,z3,skrf]"
-python -m unittest discover -s tests -v
-python examples/run_lcg_demo.py
-python showcases/02_140w_gan_potted_power_module/run_demo.py
+git clone https://github.com/Fierceman26/PhyHarness.git
+cd PhyHarness
+pip install -e ".[viz,skrf]"
+python examples/return_path/analyze.py     # 生成 return_path_report/report.html
 ```
+
+**[继续看分步教程](examples/return_path/README.zh-CN.md)**：了解高频下发生了什么，修改板子，仿真你自己的版本（不装求解器也可以），再把它变成你自己的流程。
+
+**继续深入：**
+
+| 命令 | 展示内容 |
+|---|---|
+| `python examples/run_lcg_demo.py` | 找出一份无法实现的天线规格中相互冲突的需求；并且只有射频走线附近的铜皮变化时，才重新计算已缓存的结果 |
+| `python showcases/02_140w_gan_potted_power_module/run_demo.py` | 用 L1 估算跑完 140W GaN 模块，然后停在 `TR2` / `PENDING`，因为其余泳道还没有证据 |
 
 ### 路线图（Roadmap）
 

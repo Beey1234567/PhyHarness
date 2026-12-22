@@ -1,0 +1,22 @@
+{
+  "solid": {
+    "label": "Solid ground",
+    "slot_mm": 0.0,
+    "bridge_y": null
+  },
+  "slot": {
+    "label": "2 mm slot",
+    "slot_mm": 2.0,
+    "bridge_y": null
+  },
+  "bridge_far": {
+    "label": "Bridge 10 mm away",
+    "slot_mm": 2.0,
+    "bridge_y": 15.0
+  },
+  "bridge_near": {
+    "label": "Bridge under trace",
+    "slot_mm": 2.0,
+    "bridge_y": 5.0
+  }
+}
