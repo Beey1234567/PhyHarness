@@ -16,7 +16,9 @@
 > **Architecture Deep Dives**: [2D IPD Async Matrix](docs/architecture_ipd_matrix.md) · [Formal SMT/MUS Pre-Check, 4-Tier Backtracking & Constitutional Arbitration](docs/backtracking_protocol.md) · [Node & Solver Plugin SDK](docs/node_plugin_sdk.md)
 
 > [!IMPORTANT]
-> **Architecture Reference Notice & IP Boundary**: This repository is provided as an **architecture reference implementation** for engineers and researchers exploring deterministic multi-agent hardware harnesses. Approximately **20%** of the full production stack — including granular proprietary tool invocations, custom solver orchestration glue, and internal business workflow integrations — is intentionally withheld for **intellectual property (IP) protection**.
+> - **Architecture Reference & IP Boundary**: This repository is provided as an **architecture reference implementation** for engineers and researchers exploring deterministic multi-agent hardware harnesses. Approximately **20%** of the full production stack — including granular proprietary tool invocations, custom solver orchestration glue, and internal business workflow integrations — is intentionally withheld for **intellectual property (IP) protection**.
+> - **Build Your Own Flow**: We strongly encourage you to use this framework together with open-source tools to build and run simulations for your own hardware projects.
+> - **Real-World Scope & Collaboration**: The simple simulations in our examples are only a **drop in the bucket** compared to real-world product engineering challenges (where antennas, power, heat, EMI, enclosure, and manufacturing tolerances are tightly coupled), and open-source solvers still have much room to improve. If you have a strong real-world project need requiring rigorous industrial-grade simulation, reports, or root-cause diagnosis, feel free to reach out via email at **[foxmax025424@gmail.com](mailto:foxmax025424@gmail.com)** to explore collaboration.
 
 ---
 
