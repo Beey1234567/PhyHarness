@@ -40,7 +40,7 @@ jobs:
         run: |
           curl -sSfL -o openems.zip "$OPENEMS_URL"
           echo "$OPENEMS_SHA256 *openems.zip" | sha256sum -c -
-          unzip -q openems.zip -d solver
+          python -m zipfile -e openems.zip solver
           python -m pip install -q solver/openEMS/python/*cp313*.whl h5py -e ".[viz,skrf]"
           echo "OPENEMS_INSTALL_PATH=$(cygpath -w "$PWD/solver/openEMS")" >> "$GITHUB_ENV"
 
