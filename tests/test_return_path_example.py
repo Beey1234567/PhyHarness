@@ -34,6 +34,18 @@ def test_stored_s_parameters_are_physical(name):
     assert np.abs(s[:, 0, 1] - s[:, 1, 0]).max() < 1e-3
 
 
+@pytest.mark.parametrize("name", ["README.md", "README.zh-CN.md"])
+def test_trust_checks_in_the_tutorial_run(name, monkeypatch, capsys):
+    page = (ROOT / "examples/return_path" / name).read_text(encoding="utf-8")
+    code = page.split("```python\n")[1].split("```")[0]
+    assert "my_run/my_board.s2p" in code
+    monkeypatch.chdir(ROOT)
+    for board in BOARDS:
+        exec(code.replace("my_run/my_board.s2p", f"examples/return_path/data/{board}.s2p"), {})
+        gain, difference, missing = (float(line.split(": ")[1].split()[0]) for line in capsys.readouterr().out.splitlines())
+        assert gain <= 1.001 and difference <= 0.001 and 0 <= missing < 1
+
+
 def test_numbers_quoted_in_the_tutorial():
     solid = BOARDS["solid"]
     _, *dc = solve_dc(solid.geometry)
