@@ -1,0 +1,27 @@
+profile_name: pro_wireless_device
+description: "无线标准档（小时级）：面向穿戴、BLE/Wi-Fi/UWB 及 60 GHz 毫米波雷达等紧凑无线设备，开启全套 L1–L3 带壳射频/天线收敛、3D SI/PI 瞬态 PVT、Desense 自干扰联考、视觉红队与条件签核契约。"
+fab_tier: precision_rf_hybrid
+max_fidelity: L3
+enabled_lanes:
+  - erc_semantic
+  - wired_sipi
+  - rf_matching
+  - antenna_enclosure
+  - dfm_bom
+disabled_domains_to_disclose:
+  - acoustics
+  - optics_photonics
+hooks:
+  g0_datasheet_provenance: true
+  g0_fab_capability_lock: true
+  post_layout_pathology: true
+  pre_solver_hygiene: true
+  frozen_zone_hash_lock: true
+critics:
+  visual_redteam_critic: true
+  rf_feature_distiller: true
+tr4_checks:
+  rf_monte_carlo: true
+  pi_transient_pvt: true
+  full_odb_required_for_sipi: true
+  pm_alignment_required: true

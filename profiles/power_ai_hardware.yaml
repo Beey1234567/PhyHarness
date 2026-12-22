@@ -1,0 +1,34 @@
+profile_name: power_ai_hardware
+description: "高密电力电子与密封灌封 AI 硬件档：面向 GaN/SiC 快充、机器人 48V 电源树、AI 边缘算力供电与平面磁件/电热/EMI 多物理场收敛（全开源求解器生态：KiCad + ElmerFEM/FEMM + openEMS/Palace + ngspice/Xyce + OpenFOAM）。"
+fab_tier: standard_quickturn
+max_fidelity: L3
+enabled_lanes:
+  - erc_semantic
+  - wired_sipi
+  - magnetics_3d
+  - power_electronics
+  - thermal
+  - dfm_bom
+disabled_domains_to_disclose:
+  - rf_matching
+  - antenna_enclosure
+  - acoustics
+  - optics_photonics
+hooks:
+  g0_datasheet_provenance: true
+  g0_fab_capability_lock: true
+  post_layout_pathology: true
+  pre_solver_hygiene: true
+  frozen_zone_hash_lock: true
+  g5_odb_em_round_trip: true
+critics:
+  visual_redteam_critic: true
+  mechanical_3d_clearance_critic: true
+tr4_checks:
+  pi_transient_pvt: true
+  full_odb_required_for_sipi: true
+  magnetics_saturation_and_cps: true
+  cispr32_conducted_emi: true
+  electro_thermal_cfd_radiation: true
+  enclosure_touch_temp_iec62368: true
+  pm_alignment_required: true

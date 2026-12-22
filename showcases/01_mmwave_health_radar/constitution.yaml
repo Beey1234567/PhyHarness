@@ -1,0 +1,144 @@
+# Sanitized Constitutional Policy Template — 60 GHz FMCW 3T4R MIMO Health Radar
+constitution_version: "2.1.0"
+product_class: "60GHz_FMCW_3T4R_MIMO_VitalSign_Posture_Radar"
+
+articles:
+  - id: "ART-00"
+    name: "Regulatory_and_Safety"
+    title: "60 GHz ISM Spectrum Compliance & Safety (Absolute Veto)"
+    priority: 100
+    veto_power: true
+    owner_lanes: ["regulatory", "compliance"]
+    hard_rules:
+      - rule_id: "REG-EIRP-60G"
+        metric: "eirp_dbm"
+        operator: "<="
+        limit: 20.0
+        unit: "dBm"
+        rationale: "FCC 15.255 / ETSI EN 305 550 / SRRC indoor short-range radar limit"
+      - rule_id: "REG-BAND-60G"
+        metric: "center_freq_ghz"
+        operator: "within"
+        limit: [60.0, 64.0]
+        unit: "GHz"
+        rationale: "4 GHz FMCW chirp sweep strictly inside legal 60-64 GHz band"
+
+  - id: "ART-01"
+    name: "Power_Thermal_and_HighSpeed_Integrity"
+    title: "Power Integrity (PI/PVT), High-Speed SI & Thermal Safety"
+    priority: 85
+    veto_power: false
+    owner_lanes: ["wired_sipi", "thermal"]
+    hard_rules:
+      - rule_id: "PI-POWER"
+        metric: "total_power_w"
+        operator: "<="
+        limit: 2.5
+        unit: "W"
+        rationale: "USB-C 5V/500mA plug-and-play desktop envelope"
+      - rule_id: "PI-BURST-VMIN"
+        metric: "rf_rail_burst_vmin_v"
+        operator: ">="
+        limit: 0.950
+        unit: "V"
+        rationale: "1.4 A chirp burst transient across 25-85 C TCR x +/-1.5% PMIC PVT corners"
+      - rule_id: "PI-LDO-RIPPLE"
+        metric: "vco_rail_ripple_mvpp"
+        operator: "<="
+        limit: 5.0
+        unit: "mVpp"
+        rationale: "60 GHz PLL/VCO phase noise protection"
+      - rule_id: "HSD-USB-IMP"
+        metric: "usb_diff_impedance_ohm"
+        operator: "within"
+        limit: [81.0, 99.0]
+        unit: "Ohm"
+        rationale: "90 Ohm +/-10% differential USB impedance"
+      - rule_id: "TH-TEMP-RISE"
+        metric: "enclosure_temp_rise_c"
+        operator: "<="
+        limit: 15.0
+        unit: "degC"
+        rationale: "Prevent mmWave substrate Dk drift and enclosure thermal micro-warp"
+
+  - id: "ART-02"
+    name: "mmWave_RF_and_Antenna_Array"
+    title: "60 GHz RF Feed & 3T4R Radome-Loaded Patch Array"
+    priority: 75
+    veto_power: false
+    owner_lanes: ["rf_matching", "antenna_enclosure"]
+    hard_rules:
+      - rule_id: "ANT-S11-IN-CASE"
+        metric: "antenna_s11_in_enclosure_db"
+        operator: "<="
+        limit: -12.0
+        unit: "dB"
+        rationale: "62 GHz center return loss through 1.5 mm PC/ABS radome"
+      - rule_id: "ANT-ISOLATION"
+        metric: "tx_rx_isolation_db"
+        operator: "<="
+        limit: -25.0
+        unit: "dB"
+        rationale: "Prevent direct TX-to-RX leakage from masking 0.2 mm heartbeat micro-motion"
+
+  - id: "ART-03"
+    name: "Baseband_User_Experience"
+    title: "System-Level Vital-Sign & Posture Accuracy"
+    priority: 70
+    veto_power: false
+    owner_lanes: ["baseband_system"]
+    hard_rules:
+      - rule_id: "BB-HR-ERR"
+        metric: "heartbeat_mae_bpm"
+        operator: "<="
+        limit: 2.0
+        unit: "BPM"
+      - rule_id: "BB-POSTURE-ANG"
+        metric: "posture_angle_error_deg"
+        operator: "<="
+        limit: 3.0
+        unit: "deg"
+
+  - id: "ART-04"
+    name: "Industrial_Design_and_Mechanical"
+    title: "Industrial Design Envelope & Enclosure"
+    priority: 50
+    veto_power: false
+    owner_lanes: ["industrial_design"]
+    hard_rules:
+      - rule_id: "ID-PCB-SIZE"
+        metric: "pcb_max_edge_mm"
+        operator: "<="
+        limit: 45.0
+        unit: "mm"
+
+  - id: "ART-05"
+    name: "BOM_and_Manufacturability"
+    title: "Hybrid Stackup Cost & Manufacturability"
+    priority: 35
+    veto_power: false
+    owner_lanes: ["dfm_bom"]
+    hard_rules:
+      - rule_id: "BOM-COST"
+        metric: "estimated_bom_usd"
+        operator: "<="
+        limit: 34.0
+        unit: "USD"
+
+arbitration_policies:
+  - conflict_type: "RADOME_AIRGAP_VS_ANTENNA_DETUNING"
+    parties: ["industrial_design", "antenna_enclosure"]
+    winning_article: "ART-02"
+    resolution_strategy: "CONDITIONAL_COMPENSATION"
+    description: "Compressing radome air-gap below lambda0/2 (~2.42 mm) triggers severe 60 GHz near-field detuning; lock ART-02 S11 <= -12 dB and require coupled radome EM re-tuning."
+    mandated_actions:
+      - "Lock ART-02 (in-enclosure S11 <= -12 dB) and ART-03 (HR MAE <= 2 BPM)."
+      - "Prefer lambda0/2 radome air-gap (~2.42 mm); if compressed, trigger coupled radome EM patch & stub re-optimization."
+  - conflict_type: "COST_FR4_VS_MMWAVE_SUBSTRATE"
+    parties: ["dfm_bom", "rf_matching"]
+    winning_article: "ART-02"
+    resolution_strategy: "HYBRID_STACKUP"
+    description: "Standard FR4 fails catastrophically at 60 GHz; enforce low-roughness RF top layer + FR4 hybrid 4-layer stackup."
+    mandated_actions:
+      - "Reject all-FR4 proposal."
+      - "Lock 5 mil Rogers RO4835LoPro (L1-L2) + FR4 (L3-L4) hybrid 4-layer stackup with ImAg finish."

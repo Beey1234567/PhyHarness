@@ -1,0 +1,104 @@
+{
+  "project_id": "Desktop_60GHz_FMCW_3T4R_Health_Radar",
+  "revision": "rev7.2-sanitized",
+  "profile_name": "pro_wireless_device",
+  "signoff_status": "PASS_WITH_CONDITIONS",
+  "approximations": [
+    {
+      "target": "Enclosure_Outer_Housing_64x64x28mm",
+      "approximation_used": "Radome planar dielectric slab (1.50 mm PC/ABS, er=2.85, tanD=0.005) for 2.5D MoM planar EM + 5-face natural convection thermal model.",
+      "expected_error_bound": "+/- 0.8 dB return-loss variance; +/- 1.5 degC shell rise.",
+      "mitigation_or_vna_plan": "Verify first-article S11 and 3D beam pattern on VNA/anechoic chamber and back-annotate er/thickness drift."
+    },
+    {
+      "target": "Ferrite_Bead_FB1_PDN_Filter",
+      "approximation_used": "RLC datasheet impedance curve fit used in initial PDN pass.",
+      "expected_error_bound": "< 5 mOhm at 4 MHz SMPS fundamental.",
+      "mitigation_or_vna_plan": "Swap in vendor measured .s2p in DVT PDN regression."
+    }
+  ],
+  "closest_fab_margins": [
+    {
+      "feature_name": "60 GHz Hybrid Stackup Top Dielectric & Finish",
+      "actual_value": "5 mil RO4835LoPro + FR4 hybrid, ImAg surface finish, 0.10 mm min trace",
+      "fab_limit": "precision_rf_hybrid (0.075 mm min trace, ImAg supported)",
+      "fab_tier": "precision_rf_hybrid",
+      "margin_note": "+0.025 mm trace margin; requires precision RF fab line (7-14 days)."
+    },
+    {
+      "feature_name": "BGA 0.65 mm Pitch & HotRod 0.50 mm Pitch Fanout",
+      "actual_value": "0.15 mm drill / 0.30 mm pad via-in-pad clearance",
+      "fab_limit": "precision_rf_hybrid (0.15 mm min mechanical drill)",
+      "fab_tier": "precision_rf_hybrid",
+      "margin_note": "At minimum mechanical drill floor; confirm resin-plugged tenting with fab."
+    }
+  ],
+  "highest_tortuosity_nets": [
+    {
+      "net_name": "LCD_SPI_MOSI_3V3",
+      "board_id": "HMI_BASE_BOARD",
+      "layer": "In2.Cu",
+      "tortuosity_ratio": 1.48,
+      "corner_count": 6,
+      "justification": "Routed around 34-pin FPC keepout and buck inductor hot-loop; 33 Ohm series damper verified 2.8% overshoot in 3D SI transient analysis."
+    }
+  ],
+  "unverified_domains": [
+    {
+      "domain": "acoustics",
+      "reason": "Disabled in pro_wireless_device profile; audio prompt amplifier verified functionally only.",
+      "risk_level": "LOW"
+    },
+    {
+      "domain": "emc_radiated",
+      "reason": "Full 3 m semi-anechoic radiated spurious scan deferred to EVT hardware chamber test.",
+      "risk_level": "MEDIUM"
+    }
+  ],
+  "operating_conditions": [
+    {
+      "condition_id": "COND-FW-01",
+      "category": "firmware_register",
+      "requirement": "Set PMIC BUCK2_VOUT = 1.035 V (+35 mV) in Forced-PWM (4.0 MHz) via I2C before starting 60 GHz chirps; revert to 1.00 V in sleep.",
+      "verified_evidence": "Full-board ODB++ 3D PI 8-corner PVT (25-85 C TCR x +/-1.5%): [0.9602 V, 1.0446 V] subset of [0.950, 1.050] V; 4 MHz ripple 38.0 / 8.7 uVpp << 5 mVpp.",
+      "consequence_if_violated": "1.4 A chirp burst at 85 C can dip below 0.950 V under-voltage threshold and trigger radar SoC reset."
+    },
+    {
+      "condition_id": "COND-FW-02",
+      "category": "duty_cycle_limit",
+      "requirement": "Cap concurrent 2.4 GHz Wi-Fi telemetry TX duty cycle at <= 10% during active 60 GHz monitoring.",
+      "verified_evidence": "Steady-state power 1.832 W (<= 2.5 W); coupled shell rise 13.77 degC (<= 15.0 degC).",
+      "consequence_if_violated": "Sustained concurrent streaming exceeds 2.5 W USB budget and 15 degC enclosure thermal rise."
+    },
+    {
+      "condition_id": "COND-ASM-01",
+      "category": "assembly_material",
+      "requirement": "Install >= 3.0 W/(m*K) silicone thermal interface pad coupling radar SoC/MCU back-side copper to enclosure shell, plus 34-pin shielded ground-backed Type-D FPC (H <= 100 um).",
+      "verified_evidence": "Shielded FPC reduces 40 MHz SPI overshoot from 3.636 V (FAIL) to 3.391 V (PASS) and halves crosstalk to 50.35 mV.",
+      "consequence_if_violated": "Unshielded FFC violates 3.60 V I/O max rating; omitting TIM causes junction overheating."
+    },
+    {
+      "condition_id": "COND-CAL-01",
+      "category": "factory_calibration",
+      "requirement": "Execute single-point 12-virtual-channel complex amplitude/phase calibration and store vector in on-board QSPI Flash.",
+      "verified_evidence": "Coupled 2D-MIMO MUSIC DOA system-level simulation error drops from 4.0 deg (FAIL) to < 0.3 deg (PASS, limit 3.0 deg).",
+      "consequence_if_violated": "Uncalibrated inter-channel phase skew violates 3.0 deg posture angle accuracy spec."
+    }
+  ],
+  "independent_critics_passed": [
+    "Gate-1: Independent KiCad Layout, Four-Way BOM Parity & Primary-Source PDF Forensic Critic",
+    "Gate-2: Independent 3D PI / Thermal & 3D SI PA-SI Critic (Round-2)",
+    "Gate-3: Independent 60 GHz Radome Planar-EM & 2.4 GHz Vendor-PDK Co-Sim Critic",
+    "Gate-4: Independent Coupled 2D-MIMO System & Link-Budget Critic"
+  ],
+  "frozen_zones_verified_zero_diff": true,
+  "four_way_bom_parity_verified": true,
+  "pm_alignment": {
+    "aligned": true,
+    "target_use_case_met": true,
+    "bom_cost_within_budget": true,
+    "supply_chain_verified": true,
+    "pm_notes": "All EVT/DVT selling points met (0.3-2.1 m vital signs, <0.3 deg posture, 1.83 W USB-C); dual-source power-tree cost-down preserved for MP."
+  },
+  "vna_back_annotation_baseline": "First-article VNA S11 sweep 58-66 GHz on RF_TX1..3 / RF_RX1..4 with 1.50 mm PC/ABS radome fixture + 1.4 A chirp rail oscilloscope transient capture."
+}

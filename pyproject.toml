@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phyharness"
+version = "0.3.0"
+description = "A Solver-Agnostic, Physics-Hardened Layered Contract Graph (LCG) Multi-Agent Harness for Wireless, Power Electronics, Magnetics & Electro-Thermal Hardware Engineering."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.5",
+    "numpy>=1.24",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+skrf = ["scikit-rf>=1.0"]
+z3 = ["z3-solver>=4.12"]
+viz = ["matplotlib>=3.7"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[tool.setuptools.packages.find]
+include = ["schemas*", "harness*", "hooks*", "critics*", "nodes*", "adapters*", "profiles*"]
+exclude = ["nodes._extensible_slots*"]
+
+[tool.setuptools.package-data]
+profiles = ["*.yaml"]
+
+[tool.ruff.lint]
+# Real defects only (syntax errors, undefined or unused names); style rules are deliberately off.
+select = ["E9", "F"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

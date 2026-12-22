@@ -1,0 +1,141 @@
+# Constitutional Policy — 140W GaN Potted Dual-Board Isolated Power Module
+constitution_version: "3.0.0"
+product_class: "140W_GaN_Potted_Isolated_Power_Module"
+
+articles:
+  - id: "ART-00"
+    name: "Safety_Isolation_and_CISPR32_EMC"
+    title: "IEC 62368-1 Reinforced Isolation, Touch Temp & CISPR 32 Class B EMC (Absolute Veto)"
+    priority: 100
+    veto_power: true
+    owner_lanes: ["regulatory", "compliance", "power_electronics", "thermal"]
+    hard_rules:
+      - rule_id: "SAF-CREEPAGE"
+        metric: "pri_sec_isolation_moat_mm"
+        operator: ">="
+        limit: 6.4
+        unit: "mm"
+        rationale: "IEC 62368-1 reinforced insulation creepage & clearance across 380 Vdc primary-to-secondary barrier"
+      - rule_id: "SAF-TOUCH-TEMP"
+        metric: "enclosure_shell_hotspot_c"
+        operator: "<="
+        limit: 77.0
+        unit: "degC"
+        rationale: "IEC 62368-1 Table 38 plastic enclosure touch-temperature ceiling at 25 C ambient"
+      - rule_id: "EMC-CISPR32-B"
+        metric: "cispr32_class_b_margin_db"
+        operator: ">="
+        limit: 6.0
+        unit: "dB"
+        rationale: "CISPR 32 Class B conducted EMI 150 kHz - 30 MHz with >= 6 dB production margin"
+
+  - id: "ART-01"
+    name: "Semiconductor_Magnetics_and_Thermal_Reliability"
+    title: "80% Voltage Derating, Hot Ferrite Anti-Saturation & Junction Ceiling"
+    priority: 90
+    veto_power: false
+    owner_lanes: ["power_electronics", "magnetics_3d", "thermal"]
+    hard_rules:
+      - rule_id: "PE-PRI-DERATING"
+        metric: "pri_gan_vds_peak_v"
+        operator: "<="
+        limit: 520.0
+        unit: "V"
+        rationale: "80% voltage derating on 650 V primary GaN half-bridge"
+      - rule_id: "PE-SEC-SR-DERATING"
+        metric: "sec_sr_vds_peak_v"
+        operator: "<="
+        limit: 160.0
+        unit: "V"
+        rationale: "80% voltage derating on 200 V secondary synchronous rectifier MOSFET"
+      - rule_id: "PE-GAN-GATE"
+        metric: "sec_gan_vgs_peak_v"
+        operator: "<="
+        limit: 5.6
+        unit: "V"
+        rationale: "Safe margin below 6.0 V abs-max eGaN gate limit"
+      - rule_id: "MAG-BSAT-HOT"
+        metric: "core_b_peak_t"
+        operator: "<="
+        limit: 0.285
+        unit: "T"
+        rationale: "75% hot-ferrite saturation ceiling on MnZn PC95 (0.38 T @ 100 C)"
+      - rule_id: "MAG-CPS-LIMIT"
+        metric: "transformer_cps_pf"
+        operator: "<="
+        limit: 4.0
+        unit: "pF"
+        rationale: "Low inter-winding CM capacitance via 4x18 um recessed Faraday shields"
+      - rule_id: "TH-TJ-HOT-AMB"
+        metric: "peak_junction_40c_amb_c"
+        operator: "<="
+        limit: 125.0
+        unit: "degC"
+        rationale: "Continuous 140 W operation at 40 C hot ambient without thermal runaway"
+
+  - id: "ART-02"
+    name: "Power_Conversion_Efficiency_and_Loop_Integrity"
+    title: "Wall-to-USB Efficiency & Vertical Flux-Canceling Hot Loop"
+    priority: 75
+    veto_power: false
+    owner_lanes: ["power_electronics", "wired_sipi"]
+    hard_rules:
+      - rule_id: "PE-EFFICIENCY"
+        metric: "wall_to_usb_efficiency_pct"
+        operator: ">="
+        limit: 93.5
+        unit: "%"
+      - rule_id: "PE-HOTLOOP-L"
+        metric: "sec_hotloop_inductance_nh"
+        operator: "<="
+        limit: 1.5
+        unit: "nH"
+
+  - id: "ART-04"
+    name: "Industrial_Design_and_Mechanical_Envelope"
+    title: "Compact Potted Palm-Sized Envelope & 3D Clearances"
+    priority: 50
+    veto_power: false
+    owner_lanes: ["industrial_design"]
+    hard_rules:
+      - rule_id: "ID-VOLUME"
+        metric: "enclosure_volume_cm3"
+        operator: "<="
+        limit: 130.0
+        unit: "cm3"
+      - rule_id: "ID-WALL-CLEARANCE"
+        metric: "min_potting_wall_clearance_mm"
+        operator: ">="
+        limit: 2.5
+        unit: "mm"
+
+  - id: "ART-05"
+    name: "BOM_Cost_and_Supply_Chain"
+    title: "Active Second-Sourced Production BOM"
+    priority: 35
+    veto_power: false
+    owner_lanes: ["dfm_bom"]
+    hard_rules:
+      - rule_id: "BOM-COST"
+        metric: "estimated_bom_usd"
+        operator: "<="
+        limit: 19.5
+        unit: "USD"
+
+arbitration_policies:
+  - conflict_type: "ENCLOSURE_SHRINK_VS_IEC62368_TOUCH_TEMP"
+    parties: ["industrial_design", "thermal"]
+    winning_article: "ART-00"
+    resolution_strategy: "CONDITIONAL_COMPENSATION"
+    description: "Shrinking shell area below 150 cm^2 at ~8 W continuous loss violates IEC 62368-1 77 C touch limit; lock ART-00 and adopt 80x46x34 mm (159.3 cm^2) matte high-emissivity enclosure."
+    mandated_actions:
+      - "Lock ART-00 (shell hotspot <= 77 C at 25 C ambient) and ART-01 (Tj <= 125 C at 40 C ambient)."
+      - "Use k >= 2.6 W/(m*K) soft silicone potting + 0.10 mm Cu/graphite internal wrap + matte PC shell (eps >= 0.90)."
+  - conflict_type: "TRANSFORMER_CPS_VS_SHIELD_EDDY_LOSS"
+    parties: ["power_electronics", "magnetics_3d"]
+    winning_article: "ART-00"
+    resolution_strategy: "CONDITIONAL_COMPENSATION"
+    description: "Unshielded planar transformer fails CISPR 32 Class B; full-width 35 um shields suffer gap-fringing eddy loss. Use 4x18 um shields radially recessed away from the 0.42 mm center air gap."
+    mandated_actions:
+      - "Lock 4x18 um radially recessed Faraday shields (C_ps <= 4.0 pF, -41.8% eddy R_ac)."
+      - "Verify full cascaded CISPR 32 Class B conducted EMI >= +6.0 dB margin in ngspice/Xyce."

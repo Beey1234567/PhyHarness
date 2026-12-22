@@ -1,0 +1,26 @@
+profile_name: lite_ai_hardware
+description: "极简防呆档（分钟级）：面向普通 AI 硬件，开启一次源法证锁、语义电连通审查、基础阻抗与天线净空扫描、几何病理 Hook 与普惠快板厂工艺锁。"
+fab_tier: standard_quickturn
+max_fidelity: L1
+enabled_lanes:
+  - erc_semantic
+  - wired_sipi
+  - dfm_bom
+disabled_domains_to_disclose:
+  - thermal
+  - acoustics
+  - optics_photonics
+  - emc_radiated
+hooks:
+  g0_datasheet_provenance: true
+  g0_fab_capability_lock: true
+  post_layout_pathology: true
+  pre_solver_hygiene: true
+  frozen_zone_hash_lock: true
+critics:
+  visual_redteam_critic: false
+  rf_feature_distiller: false
+tr4_checks:
+  rf_monte_carlo: false
+  pi_transient_pvt: false
+  pm_alignment_required: true

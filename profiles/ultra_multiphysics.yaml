@@ -1,0 +1,34 @@
+profile_name: ultra_multiphysics
+description: "高阶多场档（演进中）：面向高速光电模块（800G/1.6T）、Stacked PCB 高密叠板及电-磁-热-声-光强耦合硬件系统。"
+fab_tier: precision_rf_hybrid
+max_fidelity: L3
+enabled_lanes:
+  - erc_semantic
+  - wired_sipi
+  - rf_matching
+  - antenna_enclosure
+  - magnetics_3d
+  - power_electronics
+  - dfm_bom
+  - thermal
+  - acoustics
+  - optics_photonics
+disabled_domains_to_disclose: []
+hooks:
+  g0_datasheet_provenance: true
+  g0_fab_capability_lock: true
+  post_layout_pathology: true
+  pre_solver_hygiene: true
+  frozen_zone_hash_lock: true
+  g5_odb_em_round_trip: true
+critics:
+  visual_redteam_critic: true
+  rf_feature_distiller: true
+  mechanical_3d_clearance_critic: true
+tr4_checks:
+  rf_monte_carlo: true
+  pi_transient_pvt: true
+  full_odb_required_for_sipi: true
+  electro_thermal_coupled: true
+  optical_coupling_budget: true
+  pm_alignment_required: true
