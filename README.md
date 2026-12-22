@@ -163,6 +163,8 @@ The return-path example is a drop in the bucket. A real consumer electronics pro
 
 **Contact:** [foxmax025424@gmail.com](mailto:foxmax025424@gmail.com)
 
+**Want to improve it?** Pull requests are welcome: see [how to contribute](CONTRIBUTING.md).
+
 ---
 
 ## 6. Quick Start & Roadmap

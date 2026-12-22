@@ -163,6 +163,8 @@ PhyHarness 帮你搭建自己的多物理场仿真流程，哪怕你从没做过
 
 **联系方式：** [foxmax025424@gmail.com](mailto:foxmax025424@gmail.com)
 
+**想一起改进它？** 欢迎提交 PR，请看[贡献指南](CONTRIBUTING.md)。
+
 ---
 
 ## 6. 快速体验与路线图（Roadmap）

@@ -1,4 +1,24 @@
-# PhyHarness maintenance guide
+# Contributing to PhyHarness
+
+Pull requests are welcome, from a corrected sentence to a new solver adapter. 欢迎提交 PR，中文或英文都可以。
+
+**Good first contributions**
+
+- Try the [tutorial](examples/return_path/README.md) and report or fix whatever confused you.
+- Simulate a new board variant and explain what it teaches.
+- Connect an open-source solver; the adapters in `adapters/` for most of them are still stubs.
+- Fix a check that raises a false alarm or misses a real problem. A failing test is already a useful contribution.
+
+**How to submit**
+
+1. Fork the repository and create a branch.
+2. Make one change per pull request, with a test if it changes behaviour.
+3. Run the tests, `ruff` and the release check below.
+4. Open the pull request and say what changed, why, and how you checked it.
+
+For a large change, open an issue first so we can agree on the direction. Never post confidential designs: everything here is public.
+
+The rest of this page is the reference for working on the code.
 
 PhyHarness is a Python harness that gates multi-agent hardware design with deterministic checks.
 **This repository is published. Everything committed here must be free of commercial EDA product names** (see "Publishing").
@@ -54,7 +74,7 @@ Gates: `G0 -> TR0 -> TR1 -> TR2 -> TR3 -> TR4_DCP`, one step at a time.
 - **New gate check:** add its report class to `GATE_REPORT_TYPES`.
 - **New node:** report L1 unless `verify_physics` calls a `SolverAdapter` and returns its files.
 - **Bug fix:** add the failing case to `tests/` first.
-- Work on a branch; `main` is published. Commit or push only when asked.
+- Work on a branch; `main` is published.
 
 ## Do not
 
